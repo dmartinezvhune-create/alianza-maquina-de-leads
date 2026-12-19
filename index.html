@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Alianza · Closer Search × La Máquina de Leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#060606;--void2:#0c0c0c;--panel:#101010;--line:#2a2414;--gold:#C9A84C;--gold2:#E2C77A;--ivory:#EFE9DC;--muted:#A59F92;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--ivory);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;font-size:17px;overflow-x:hidden}
+p,li,td{text-align:justify;hyphens:manual;-webkit-hyphens:manual;word-break:normal}
+a{color:var(--gold2);text-decoration:none}
+::selection{background:var(--gold);color:#000}
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;z-index:70}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px 36px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(6,6,6,.88);backdrop-filter:blur(12px);padding:13px 36px;border-color:var(--line)}
+.brand{font-family:'Cinzel',serif;letter-spacing:.2em;font-size:13px;display:flex;white-space:nowrap;align-items:center;gap:12px}
+.brand b{color:var(--gold);font-weight:600}
+.brand svg{width:24px;height:24px}
+nav ul{display:flex;gap:4px;list-style:none}
+nav ul a{display:block;white-space:nowrap;padding:7px 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid transparent;transition:.3s}
+nav ul a:hover,nav ul a.act{color:var(--gold);border-color:var(--line)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--gold);width:42px;height:42px;font-size:20px;cursor:pointer}
+@media(max-width:1440px){nav ul{position:fixed;top:68px;right:16px;flex-direction:column;background:rgba(10,10,10,.97);border:1px solid var(--line);padding:12px;display:none}nav ul.open{display:flex}.burger{display:block}}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 24px 90px;position:relative;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(201,168,76,.16),transparent 58%),linear-gradient(180deg,transparent 70%,var(--void));pointer-events:none}
+.hero>*{position:relative;z-index:2}
+.seals{display:flex;align-items:center;gap:28px;margin-bottom:40px}
+.seal{width:104px;height:104px;animation:spin 46s linear infinite;filter:drop-shadow(0 0 18px rgba(201,168,76,.25))}
+.seal.b{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.x{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--gold);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.9)}}
+.eyebrow{font-family:'Cinzel',serif;letter-spacing:.36em;font-size:12px;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,7.6vw,96px);line-height:1.02;max-width:980px}
+h1 em{color:var(--gold);font-style:italic}
+h1 .w{display:inline-block;opacity:0;transform:translateY(30px);animation:up .9s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .sub{max-width:660px;margin:28px auto 0;color:var(--muted);font-size:19px;text-align:center;opacity:0;animation:up 1s .9s var(--ease) forwards}
+.parties{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;opacity:0;animation:up 1s 1.15s var(--ease) forwards}
+.party{border:1px solid var(--line);padding:15px 24px;font-family:'Cinzel',serif;letter-spacing:.14em;font-size:13px;background:rgba(10,10,10,.6)}
+.party span{display:block;font-family:'DM Sans';letter-spacing:.04em;font-size:12px;color:var(--muted);margin-top:4px;text-transform:none}
+.scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:.3em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px;opacity:0;animation:up 1s 1.35s var(--ease) forwards}
+.ctas .btn{margin-top:0}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.ghost:after{display:none}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0a0906;overflow:hidden;white-space:nowrap;padding:18px 0}
+.marquee div{display:inline-block;animation:mq 38s linear infinite;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.28em;color:var(--gold2)}
+.marquee span{margin:0 26px}.marquee b{color:var(--gold);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pbtn{background:none;border:1px solid var(--gold);color:var(--gold);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;padding:8px 14px;cursor:pointer;margin-left:10px;transition:.3s}
+.pbtn:hover,body.present .pbtn{background:var(--gold);color:#0b0b0b}
+.right{display:flex;align-items:center}
+#pinfo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;background:rgba(10,10,10,.92);border:1px solid var(--gold);color:var(--gold2);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;padding:10px 18px;display:none}
+body.present #pinfo{display:block}
+body.present section.s{min-height:100vh;display:flex;align-items:center}
+body.present section.s>.wrap{width:100%}
+body.present .totop{display:none}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);margin-top:10px}
+@media(max-width:900px){.sum{grid-template-columns:1fr}}
+.sum>div{padding:28px 24px;border-right:1px solid var(--line);position:relative}
+.sum>div:last-child{border-right:0}
+.sum b{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:600;margin-bottom:10px}
+.sum p{font-size:15px;color:#ddd6c8;text-align:left}
+.src{font-family:'DM Sans';font-style:normal;font-size:13px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;display:block;margin-top:16px}
+.case .v{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);line-height:1;margin:6px 0 10px}
+.flags{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.flags span{border:1px solid var(--line);padding:8px 16px;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.14em;color:var(--ivory)}
+/* sections */
+section.s{padding:120px 24px;border-top:1px solid var(--line);position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+.num{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.32em;font-size:12px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.num:after{content:"";height:1px;width:60px;background:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,4.6vw,56px);line-height:1.1;margin-bottom:28px;max-width:900px}
+h2 em{color:var(--gold);font-style:italic}
+h3{font-family:'Cinzel',serif;font-weight:600;font-size:14.5px;letter-spacing:.11em;color:var(--gold2);margin-bottom:10px;text-transform:uppercase}
+.lead{font-size:20px;max-width:780px;margin-bottom:22px;color:#e8e1d2}
+p+p{margin-top:14px}
+.muted{color:var(--muted)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);padding:30px 28px;position:relative;transition:border-color .4s,transform .4s,background .4s}
+.card:before{content:"";position:absolute;top:0;left:0;width:40px;height:2px;background:var(--gold);transition:width .5s var(--ease)}
+.card:hover{border-color:#4a3e1e;transform:translateY(-4px)}
+.card:hover:before{width:100%}
+.card p{font-size:15.5px;color:#d9d3c6}
+.card.hl{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,168,76,.12),var(--panel) 60%)}
+/* quote */
+.quote{text-align:left;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(28px,3.4vw,44px);line-height:1.25;max-width:960px;border-left:2px solid var(--gold);padding-left:34px;margin:10px 0 40px}
+.quote b{color:var(--gold);font-weight:500}
+/* kpis */
+.kpi{text-align:center}
+.kpi .v{font-family:'Cormorant Garamond',serif;font-size:72px;color:var(--gold);line-height:1}
+.kpi .l{font-size:13px;letter-spacing:.08em;color:var(--muted);margin-top:10px;text-align:center}
+/* split */
+.split{display:grid;grid-template-columns:1fr 80px 1fr;margin-top:10px}
+@media(max-width:900px){.split{grid-template-columns:1fr}.bridge{padding:10px 0}}
+.half{padding:38px;border:1px solid var(--line);background:var(--void2)}
+.half.gold{border-color:var(--gold)}
+.half ul{list-style:none;margin-top:14px}
+.half li{padding:8px 0 8px 28px;position:relative;text-align:left;font-size:16.5px}
+.half li:before{content:"";position:absolute;left:0;top:19px;width:14px;height:2px;background:var(--gold)}
+.bridge{display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:56px;color:var(--gold)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);margin:50px 0 20px;position:relative}
+.flow .ln{position:absolute;left:8%;right:8%;top:46px;height:1px;background:var(--line)}
+.flow .ln i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 2.2s var(--ease)}
+.flow.in .ln i{width:100%}
+.st{text-align:center;padding:0 8px;position:relative;cursor:default}
+.dot{width:92px;height:92px;margin:0 auto 18px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--void);font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold);transition:.4s;opacity:0;transform:scale(.6)}
+.flow.in .dot{opacity:1;transform:none}
+.dot.f{background:var(--gold);color:#0b0b0b}
+.st:hover .dot{box-shadow:0 0 0 8px rgba(201,168,76,.12)}
+.st .t{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.08em;line-height:1.35}
+.st .o{display:inline-block;margin-top:10px;font-size:11.5px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
+.st .o.cs{border-color:var(--gold);color:var(--gold2)}
+.st .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);width:220px;background:#141210;border:1px solid var(--gold);padding:12px 14px;font-size:13px;color:#ddd5c4;opacity:0;pointer-events:none;transition:.3s;text-align:left;z-index:5}
+.st:hover .tip{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr);row-gap:30px}.flow .ln{display:none}.st .tip{display:none}}
+/* accordion */
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line);transition:background .4s}
+.acc-item.open{background:linear-gradient(90deg,rgba(201,168,76,.06),transparent)}
+.acc-h{width:100%;background:none;border:0;color:inherit;display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:18px;padding:26px 10px;cursor:pointer;text-align:left;font-family:inherit}
+.acc-h .n{font-family:'Cormorant Garamond',serif;font-size:50px;color:var(--gold);line-height:1}
+.acc-h .tt{font-family:'Cinzel',serif;font-size:17px;letter-spacing:.07em}
+.acc-h .ss{display:block;font-family:'DM Sans';font-size:14.5px;color:var(--muted);letter-spacing:0;margin-top:4px;text-transform:none}
+.acc-h .pl{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:22px;transition:transform .4s,border-color .4s}
+.acc-item.open .pl{transform:rotate(45deg);border-color:var(--gold)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.acc-item.open .acc-b{grid-template-rows:1fr}
+.acc-b>div{overflow:hidden}
+.acc-in{padding:0 10px 32px 108px}
+@media(max-width:700px){.acc-h{grid-template-columns:54px 1fr auto}.acc-h .n{font-size:38px}.acc-in{padding:0 10px 28px}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+.fact{border:1px solid var(--line);padding:14px 16px;background:var(--void2)}
+.fact b{display:block;font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:600;margin-bottom:4px}
+.fact span{font-size:14.5px;color:#ddd6c8}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:#0b0b0b;padding:3px 9px;margin-left:10px;vertical-align:3px;font-family:'DM Sans';font-weight:500}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:11.5px;letter-spacing:.06em;border:1px solid var(--line);padding:4px 10px;color:var(--muted)}
+.tag.g{border-color:var(--gold);color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 26px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 16px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;cursor:pointer;transition:.3s}
+.filters button.on,.filters button:hover{border-color:var(--gold);color:var(--gold)}
+/* tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:16px 26px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.14em;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:10px}
+.tab svg{width:20px;height:20px;opacity:.6;transition:.3s}
+.tab.on{color:var(--gold);border-color:var(--gold)}
+.tab.on svg{opacity:1}
+.pane{display:none;padding:36px 0 0;animation:fade .6s var(--ease)}
+.pane.on{display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
+@media(max-width:900px){.pane.on{grid-template-columns:1fr}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pane .big{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1.15;margin-bottom:14px}
+.pane .big em{color:var(--gold);font-style:italic}
+.pane ul{list-style:none}
+.pane li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px;text-align:left}
+.pane li:before{content:"→";position:absolute;left:0;color:var(--gold)}
+/* toggle lockups */
+.seg{display:inline-flex;border:1px solid var(--line);margin-bottom:24px}
+.seg button{background:none;border:0;color:var(--muted);padding:12px 22px;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.14em;cursor:pointer;transition:.3s}
+.seg button.on{background:var(--gold);color:#0b0b0b}
+.lockv{display:none;animation:fade .6s var(--ease)}
+.lockv.on{display:block}
+.lock{border:1px solid var(--line);padding:44px;text-align:center;background:var(--void2)}
+.lock .a{font-family:'Cinzel',serif;letter-spacing:.2em;font-size:24px}
+.lock .w{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:24px;margin:8px 0}
+.lock .b{font-family:'Cinzel',serif;letter-spacing:.2em;font-size:17px;color:var(--muted)}
+.lock .c{font-size:13.5px;color:var(--muted);margin-top:18px;text-align:center}
+.script{border-left:2px solid var(--gold);padding:20px 26px;background:var(--void2);margin-top:16px;font-family:'Cormorant Garamond',serif;font-size:23px;font-style:italic;line-height:1.45}
+.script small{display:block;font-family:'DM Sans';font-style:normal;font-size:11.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.dodont li{list-style:none;padding:8px 0 8px 28px;position:relative;font-size:15.5px;text-align:left}
+.dodont li:before{position:absolute;left:0;top:8px;font-weight:700}
+.do li:before{content:"✓";color:var(--gold)}
+.dont li:before{content:"✕";color:#a0574b}
+/* tables */
+.tbl{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th{font-family:'Cinzel',serif;font-weight:600;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:left;padding:14px 12px;border-bottom:1px solid var(--gold)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#ddd6c8;transition:background .3s}
+tr:hover td{background:rgba(201,168,76,.04)}
+td.c{text-align:center;color:var(--gold2);white-space:nowrap}
+.pend{display:inline-block;font-size:11px;letter-spacing:.06em;background:rgba(201,168,76,.14);color:var(--gold2);padding:2px 8px;border:1px dashed var(--gold)}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin-top:20px}
+@media(max-width:900px){.metrics{grid-template-columns:1fr}}
+.m{border-top:2px solid var(--gold);padding:24px 18px 0}
+.m .bar{height:10px;background:var(--line);margin-bottom:20px}
+.m .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1.6s var(--ease)}
+.m .tt{font-family:'Cinzel',serif;font-size:14px;letter-spacing:.08em;margin-bottom:6px}
+.m p{font-size:14.5px;color:#cfc8ba;text-align:left}
+.m .who{font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-top:10px}
+/* timeline */
+.road{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;position:relative}
+.road:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--line)}
+.road .fill{position:absolute;top:0;left:0;height:2px;width:0;background:var(--gold);transition:width 2s var(--ease)}
+.road.in .fill{width:100%}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+.ph{padding:30px 22px 10px;position:relative}
+.ph:before{content:"";position:absolute;top:-6px;left:22px;width:12px;height:12px;border-radius:50%;background:var(--void);border:2px solid var(--gold)}
+.ph .w{font-size:11.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.ph h4{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;margin:6px 0 10px}
+.ph ul{padding-left:16px;font-size:14.5px;color:#d3ccbe}
+.ph li{margin-bottom:6px;text-align:left}
+/* checklist */
+.check{list-style:none;columns:2;column-gap:50px}
+@media(max-width:800px){.check{columns:1}}
+.check li{break-inside:avoid;padding:15px 0 15px 40px;border-bottom:1px solid var(--line);position:relative;cursor:pointer;text-align:left;transition:color .3s}
+.check li:before{content:"";position:absolute;left:0;top:19px;width:18px;height:18px;border:1px solid var(--gold);transition:.3s}
+.check li.done{color:var(--muted)}
+.check li.done:before{background:var(--gold)}
+.check li.done:after{content:"✓";position:absolute;left:4px;top:13px;color:#0b0b0b;font-size:14px;font-weight:700}
+/* cta */
+.cta{text-align:center}.cta p{text-align:center}
+.btn{display:inline-block;margin-top:30px;padding:17px 36px;background:var(--gold);color:#0a0a0a;font-family:'Cinzel',serif;letter-spacing:.18em;font-size:13px;font-weight:600;position:relative;overflow:hidden;transition:transform .3s}
+.btn:after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
+@keyframes shine{60%,100%{left:140%}}
+.btn:hover{transform:translateY(-3px)}
+.sign{margin-top:70px;text-align:center}
+.sign .nm{font-family:'Cormorant Garamond',serif;font-size:34px}
+.sign .rl{font-size:12.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-top:4px}
+.sign p{text-align:center;font-size:14px;color:var(--muted);margin-top:14px}
+footer{padding:40px 24px;text-align:center;font-size:12px;color:#6d675d;border-top:1px solid var(--line)}
+footer p{text-align:center}
+.totop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:1px solid var(--gold);background:rgba(6,6,6,.85);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;pointer-events:none;transition:.4s;z-index:50;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,h1 .w,.hero .sub,.parties{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<nav id="nav">
+  <div class="brand"><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="#C9A84C" stroke-width="5"/><path d="M34 51 L46 63 L68 39" fill="none" stroke="#E2C77A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>CLOSER <b>SEARCH</b> · ALIANZA</div>
+  <div class="right"><ul id="menu">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#tuproyecto">Tu proyecto</a></li>
+    <li><a href="#encaje">Encaje</a></li>
+    <li><a href="#vias">Vías</a></li>
+    <li><a href="#canales">Canales</a></li>
+    <li><a href="#cliente">Presentación</a></li>
+    <li><a href="#alineacion">Alineación</a></li>
+    <li><a href="#economia">Economía</a></li>
+    <li><a href="#ruta">Hoja de ruta</a></li>
+    <li><a href="#siguiente">Siguiente paso</a></li>
+  </ul><button class="pbtn" id="present" title="Pantalla completa y flechas del teclado">▶ PRESENTAR</button><button class="burger" id="burger" aria-label="Menú">☰</button></div>
+</nav>
+<div id="pinfo">MODO PRESENTACIÓN · ← → PARA AVANZAR · ESC PARA SALIR</div>
+
+<header class="hero" id="top">
+  <canvas id="gl"></canvas>
+  <div class="seals">
+    <svg class="seal" viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="#C9A84C" stroke-width="2"/><polygon points="50,14 81,32 81,68 50,86 19,68 19,32" fill="none" stroke="#C9A84C" stroke-width=".8" opacity=".6"/><path d="M34 51 L46 63 L68 39" fill="none" stroke="#E2C77A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="x">×</span>
+    <svg class="seal b" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#C9A84C" stroke-width="2"/><circle cx="50" cy="50" r="31" fill="none" stroke="#C9A84C" stroke-width=".8" opacity=".6" stroke-dasharray="4 5"/><path d="M28 32 H72 L56 52 V70 L44 76 V52 Z" fill="none" stroke="#E2C77A" stroke-width="3.5" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="eyebrow">Propuesta de alianza estratégica</div>
+  <h1><span class="w" style="animation-delay:.1s">Reuniones</span> <span class="w" style="animation-delay:.22s">que</span> <span class="w" style="animation-delay:.34s">se</span> <span class="w" style="animation-delay:.46s">convierten</span> <span class="w" style="animation-delay:.6s"><em>en ventas</em></span></h1>
+  <p class="sub">Tu sistema llena la agenda con quien decide. Nuestro equipo atiende cada lead a tiempo y lleva la reunión hasta el cierre.</p>
+  <div class="parties">
+    <div class="party">CLOSER SEARCH<span>Equipos de cierre · España y Latinoamérica</span></div>
+    <div class="party">LA MÁQUINA DE LEADS<span>Captación automatizada de reuniones B2B</span></div>
+  </div>
+  <div class="ctas"><a class="btn" href="#vias">VER LAS 8 VÍAS</a><a class="btn ghost" href="#siguiente">HABLAMOS</a></div>
+</header>
+<div class="marquee" aria-hidden="true"><div><span>CAPTACIÓN MULTICANAL</span><b>✦</b><span>CUALIFICACIÓN CON IA</span><b>✦</b><span>ATENCIÓN EN MINUTOS</span><b>✦</b><span>EQUIPO DE CIERRE</span><b>✦</b><span>SEGUIMIENTO HASTA EL SÍ</span><b>✦</b><span>DATOS DE VUELTA</span><b>✦</b><span>CAPTACIÓN MULTICANAL</span><b>✦</b><span>CUALIFICACIÓN CON IA</span><b>✦</b><span>ATENCIÓN EN MINUTOS</span><b>✦</b><span>EQUIPO DE CIERRE</span><b>✦</b><span>SEGUIMIENTO HASTA EL SÍ</span><b>✦</b><span>DATOS DE VUELTA</span><b>✦</b></div></div>
+
+<!-- 30 SEGUNDOS -->
+<section class="s" id="resumen" style="padding:90px 24px">
+  <div class="wrap">
+    <div class="num rv">LA ALIANZA EN 30 SEGUNDOS</div>
+    <div class="sum rv">
+      <div><b>QUÉ</b><p>Unir tu captación automatizada con nuestro equipo de cierre en un solo sistema, de la primera impresión a la venta.</p></div>
+      <div><b>CÓMO</b><p>Ocho vías posibles, desde presentarnos clientes hasta trabajar como un único equipo.</p></div>
+      <div><b>PARA ARRANCAR</b><p>Captación integrada en Closer Search y nuestro equipo de cierre para tus clientes, a la vez.</p></div>
+      <div><b>DÓNDE</b><p>Instagram, Facebook, TikTok y LinkedIn, en España y en Latinoamérica.</p></div>
+      <div><b>SIGUIENTE PASO</b><p>Análisis del piloto juntos y café en Barcelona después de Reyes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 PROBLEMA -->
+<section class="s" id="problema">
+  <div class="wrap">
+    <div class="num rv">01 · EL PROBLEMA</div>
+    <p class="quote rv">«Los leads llegan, los vendedores lo toman muy tarde, <b>el lead se enfría</b>. Y al que tú logras agendar […] <b>ese lead se olvidó de ti</b>.»<span class="src">Fernanda Marió · en nuestra llamada</span></p>
+    <div class="narrow rv">
+      <p class="lead">Fernanda, lo dijiste tú. Nosotros lo vemos cada semana desde el otro lado.</p>
+      <p>Empresas que invierten en anuncios, reciben leads y no tienen a nadie preparado para atenderlos. El dinero no se pierde en la campaña. Se pierde entre el formulario y el cierre. Somos dos mundos que deberían ir siempre juntos, y esta web explica cómo unirlos.</p>
+    </div>
+    <div class="grid g3" style="margin-top:50px">
+      <div class="card kpi rv"><div class="v" data-count="8">0</div><div class="l">vías de alianza, de menos a más integración</div></div>
+      <div class="card kpi rv"><div class="v" data-count="4">0</div><div class="l">canales de captación en todas las vías</div></div>
+      <div class="card kpi rv"><div class="v" data-count="1">0</div><div class="l">proyecto piloto ya encima de la mesa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TU PROYECTO -->
+<section class="s" id="tuproyecto">
+  <div class="wrap">
+    <div class="num rv">02 · LO QUE HEMOS VISTO DE TI</div>
+    <h2 class="rv">Antes de proponer, <em>hemos estudiado tu trabajo</em></h2>
+    <p class="lead rv">Hemos visto tu web, tus casos y lo que nos contaste en la llamada. Esto es lo que más nos ha llamado la atención y por qué creemos que encajamos.</p>
+    <div class="grid g3">
+      <div class="card case rv"><h3>Cintax</h3><div class="v">70 %</div><p>Consultora contable y de RR. HH. El 40 % de los leads agendó su reunión solo y el 70 % asistió, con el embudo medido de la visita al lead cualificado.</p></div>
+      <div class="card case rv"><h3>Inversión Fácil</h3><div class="v">−60 %</div><p>Inversión inmobiliaria. Del gasto sin lectura de métricas a un sistema escalable, con un 60 % menos de coste por lead y más leads cualificados por nivel de ingresos.</p></div>
+      <div class="card case rv"><h3>Asicom</h3><div class="v">2 países</div><p>La Máquina de Leads al servicio de su expansión internacional en República Dominicana y Colombia, con IA, WhatsApp y seguimiento humano trabajando juntos.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card rv"><h3>Tu método</h3><p>Un sistema de cinco etapas, de la atracción al seguimiento de cotizaciones, centrado en empresas que facturan más de 50.000 € al mes. Con un primer mes ligado a la meta de leads cualificados, que demuestra confianza en tu trabajo. Lo que más compartimos contigo es la forma de pensar. Medir cada etapa y no quedarse en el coste por lead.</p></div>
+      <div class="card rv"><h3>Tu experiencia</h3><p>Campañas en mercados muy distintos, con conocimiento real de cómo compra cada país. Es justo lo que nos permite plantear juntos la entrada en Latinoamérica.</p><div class="flags"><span>CHILE</span><span>COLOMBIA</span><span>PANAMÁ</span><span>REP. DOMINICANA</span><span>ARGENTINA</span><span>BRASIL</span><span>ESPAÑA</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ENCAJE -->
+<section class="s" id="encaje">
+  <div class="wrap">
+    <div class="num rv">03 · POR QUÉ ENCAJAMOS</div>
+    <h2 class="rv">Tu parte es la que nos falta. <em>La nuestra, la que te falta a ti.</em></h2>
+    <div class="split rv">
+      <div class="half"><h3>La Máquina de Leads</h3><ul><li>Investigación del mercado y del dolor del cliente</li><li>Guiones, creativos, grabación y edición</li><li>Campañas en Instagram, Facebook, TikTok y LinkedIn</li><li>Landing y formulario que filtra</li><li>CRM, automatizaciones y agente de IA</li></ul></div>
+      <div class="bridge">+</div>
+      <div class="half gold"><h3>Closer Search</h3><ul><li>Selección y dirección de setters y closers</li><li>Guía de ventas interactiva a medida</li><li>Atención humana del lead en minutos</li><li>Seguimiento de cada propuesta hasta el cierre</li><li>Análisis de llamadas y objeciones</li></ul></div>
+    </div>
+    <h3 class="rv" style="margin-top:70px">El sistema completo · pasa el ratón por cada paso</h3>
+    <div class="flow" id="flow">
+      <div class="ln"><i></i></div>
+      <div class="st"><div class="dot">1</div><div class="t">Anuncios multicanal</div><div class="o">La Máquina de Leads</div><div class="tip">Ángulos probados en las redes donde está el cliente ideal.</div></div>
+      <div class="st"><div class="dot">2</div><div class="t">Formulario y filtro</div><div class="o">La Máquina de Leads</div><div class="tip">Solo avanza quien cumple el perfil, el resto se filtra.</div></div>
+      <div class="st"><div class="dot">3</div><div class="t">Cualificación IA</div><div class="o">La Máquina de Leads</div><div class="tip">El agente conversa, califica y prepara la ficha del lead.</div></div>
+      <div class="st"><div class="dot f">4</div><div class="t">Llamada y agenda</div><div class="o cs">Closer Search</div><div class="tip">Una persona llama en minutos y agenda en el calendario del cliente.</div></div>
+      <div class="st"><div class="dot f">5</div><div class="t">Reunión y cierre</div><div class="o cs">Closer Search</div><div class="tip">El closer o la dirección del cliente llevan la reunión al sí o al no.</div></div>
+      <div class="st"><div class="dot">6</div><div class="t">Datos de vuelta</div><div class="o cs">Los dos</div><div class="tip">Lo que se aprende en cada llamada vuelve a la campaña.</div></div>
+    </div>
+    <div class="grid g3" style="margin-top:60px">
+      <div class="card rv"><h3>Gana La Máquina de Leads</h3><p>Tus leads se convierten en ventas, tus resultados se ven en la cuenta del cliente y no solo en el coste por lead, tus clientes duran más y llegan clientes nuevos desde la cartera de Closer Search.</p></div>
+      <div class="card rv"><h3>Gana Closer Search</h3><p>Podemos atender a empresas con buen producto que hoy no tienen reuniones suficientes, nuestro equipo recibe leads mejor cualificados y ofrecemos el servicio completo, de la captación al cierre.</p></div>
+      <div class="card hl rv"><h3>Gana el cliente</h3><p>Un solo sistema con responsables claros, menos proveedores que coordinar, ningún lead perdido por falta de atención y decisiones con números de todo el embudo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PRINCIPIOS -->
+<section class="s" id="principios">
+  <div class="wrap">
+    <div class="num rv">04 · PRINCIPIOS</div>
+    <h2 class="rv">Reglas claras <em>desde el primer día</em></h2>
+    <div class="grid g3">
+      <div class="card rv"><h3>Marca según la vía</h3><p>En unas vías trabajas como parte del equipo de Closer Search y en otras cada uno va con su marca. Se acuerda por proyecto y por escrito.</p></div>
+      <div class="card rv"><h3>Un solo interlocutor</h3><p>Cada cliente sabe con quién habla de cada cosa. El titular de la relación responde ante el cliente del conjunto.</p></div>
+      <div class="card rv"><h3>No invasión</h3><p>Closer Search no ofrece captación por su cuenta a los clientes de la alianza y La Máquina de Leads no ofrece equipos de cierre a los nuestros.</p></div>
+      <div class="card rv"><h3>Titularidad clara</h3><p>Quien trae al cliente es el titular de la relación y decide cómo y cuándo presenta al otro especialista.</p></div>
+      <div class="card rv"><h3>Sin promesas de resultados</h3><p>Las metas se proyectan en el análisis con datos reales. Nadie promete al cliente resultados en nombre del otro.</p></div>
+      <div class="card rv"><h3>Datos protegidos</h3><p>Los datos de leads y clientes se comparten solo lo necesario, con confidencialidad y cumpliendo la normativa de protección de datos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 VÍAS -->
+<section class="s" id="vias">
+  <div class="wrap">
+    <div class="num rv">05 · VÍAS DE ALIANZA</div>
+    <h2 class="rv">Ocho maneras de trabajar juntos, <em>todas multicanal</em></h2>
+    <p class="lead rv">Abre cada vía para ver cómo funciona. Las dos primeras son las que proponemos para arrancar.</p>
+    <div class="filters rv" id="filters">
+      <button class="on" data-f="all">TODAS</button>
+      <button data-f="start">PARA ARRANCAR</button>
+      <button data-f="low">ESFUERZO BAJO</button>
+      <button data-f="mid">MEDIO PLAZO</button>
+    </div>
+    <div class="acc rv" id="acc">
+      <div class="acc-item open" data-t="start">
+        <button class="acc-h"><span class="n">1</span><span class="tt">Captación integrada en Closer Search<span class="badge">Para arrancar</span><span class="ss">Entras como responsable de captación de nuestro equipo</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Closer Search ofrece al cliente un sistema completo con una sola propuesta. Tú entras como responsable de captación del equipo de Closer Search y llevas directamente la relación con el cliente en esa parte, como una persona más del equipo. Closer Search es el interlocutor del conjunto y responde ante el cliente del resultado global. Es lo que ya me confirmaste por correo y lo que planteamos para el proyecto piloto de la agencia de medios B2B.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Closer Search</span></div><div class="fact"><b>FACTURA AL CLIENTE</b><span>Closer Search</span></div><div class="fact"><b>ESFUERZO</b><span>Alto</span></div><div class="fact"><b>EMPIEZA</b><span>Con el piloto</span></div></div>
+          <div class="tags"><span class="tag g">Máximo valor para el cliente</span><span class="tag g">Todos los canales</span><span class="tag">Piloto identificado</span></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="start">
+        <button class="acc-h"><span class="n">2</span><span class="tt">Equipo de cierre para tus clientes<span class="badge">Para arrancar</span><span class="ss">Tus leads, atendidos y cerrados por nuestro equipo</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Tus clientes reciben leads cualificados pero, como dijiste, no saben llamarlos. Closer Search pone setters y closers que atienden cada lead en minutos, agendan, preparan la reunión y siguen la propuesta hasta el cierre. Tu agente de IA y nuestras personas trabajan en el mismo flujo. Tus resultados se ven en ventas y tu cliente no se va porque nadie atiende sus leads.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Cada uno la suya</span></div><div class="fact"><b>FACTURA AL CLIENTE</b><span>Cada uno lo suyo</span></div><div class="fact"><b>ESFUERZO</b><span>Medio</span></div><div class="fact"><b>EMPIEZA</b><span>Con tu primer cliente</span></div></div>
+          <div class="tags"><span class="tag g">Protege tus resultados</span><span class="tag g">Todos los canales</span><span class="tag">Sin coste fijo para tu cliente</span></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="mid">
+        <button class="acc-h"><span class="n">3</span><span class="tt">Oferta conjunta «Del lead a la venta»<span class="ss">Un diagnóstico, un sistema, dos contratos</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Un solo diagnóstico con los dos especialistas en la misma llamada y una propuesta presentada como un sistema, con dos contratos independientes detrás. Cada marca se ve, cada uno factura su parte y los dos trabajamos con una meta común medida en reuniones y en ventas.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Las dos, en alianza</span></div><div class="fact"><b>FACTURA AL CLIENTE</b><span>Cada uno lo suyo</span></div><div class="fact"><b>ESFUERZO</b><span>Medio</span></div><div class="fact"><b>EMPIEZA</b><span>Tras el primer caso</span></div></div>
+          <div class="tags"><span class="tag g">Todos los canales</span><span class="tag">Guion y materiales comunes</span></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="low">
+        <button class="acc-h"><span class="n">4</span><span class="tt">Derivación cruzada<span class="ss">Nos presentamos clientes con comisión de referido</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Cuando uno detecta que su cliente necesita el servicio del otro, se lo presenta. Tú nos derivas clientes con leads y sin equipo que los atienda, y nosotros te derivamos clientes con equipo de cierre que necesitan más reuniones o de más calidad. Cada derivación genera una comisión de referido en ambas direcciones.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Cada uno la suya</span></div><div class="fact"><b>FACTURA AL CLIENTE</b><span>Cada uno lo suyo</span></div><div class="fact"><b>ESFUERZO</b><span>Bajo</span></div><div class="fact"><b>EMPIEZA</b><span>Con el acuerdo marco</span></div></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="low">
+        <button class="acc-h"><span class="n">5</span><span class="tt">Partner recomendado<span class="ss">Cada uno recomienda al otro como especialista</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Cada uno incluye al otro como especialista de confianza en sus propuestas, su web y sus diagnósticos. El cliente decide si lo contrata, sin presión. Refuerza la credibilidad de los dos con muy poco esfuerzo.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Cada uno la suya</span></div><div class="fact"><b>FACTURA AL CLIENTE</b><span>Cada uno lo suyo</span></div><div class="fact"><b>ESFUERZO</b><span>Muy bajo</span></div><div class="fact"><b>EMPIEZA</b><span>Con el acuerdo marco</span></div></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="mid">
+        <button class="acc-h"><span class="n">6</span><span class="tt">Puerta a Latinoamérica<span class="ss">Tus mercados, nuestros closers en su horario</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Conoces de cerca Chile, Colombia, Panamá, República Dominicana y Argentina, y empiezas en Brasil. Nosotros tenemos closers de Latinoamérica en nuestra base de talento. Juntos podemos entrar en esos mercados con captación y cierre en el horario y con el acento de cada país.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Según la vía</span></div><div class="fact"><b>MERCADOS</b><span>LatAm y Brasil</span></div><div class="fact"><b>ESFUERZO</b><span>Medio</span></div><div class="fact"><b>EMPIEZA</b><span>Tras el piloto</span></div></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="low">
+        <button class="acc-h"><span class="n">7</span><span class="tt">Circuito de datos de mejora continua<span class="ss">Lo que oye el equipo vuelve a tus campañas</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>En cada cliente compartido, lo que oye nuestro equipo en las llamadas vuelve a ti cada semana. Qué ángulos atraen a curiosos, qué objeciones se repiten, qué perfil cierra mejor y qué preguntas del formulario conviene cambiar. Con eso afinas creativos y cualificación en cada canal, y nosotros recibimos reuniones cada vez mejores.</p>
+          <div class="facts"><div class="fact"><b>CUÁNDO</b><span>Cada semana</span></div><div class="fact"><b>DÓNDE</b><span>Todo cliente compartido</span></div><div class="fact"><b>ESFUERZO</b><span>Bajo</span></div><div class="fact"><b>EMPIEZA</b><span>Desde el primer cliente</span></div></div>
+        </div></div></div>
+      </div>
+      <div class="acc-item" data-t="mid">
+        <button class="acc-h"><span class="n">8</span><span class="tt">Autoridad y contenido compartido<span class="ss">Directos, talleres y networking en Barcelona</span></span><span class="pl">+</span></button>
+        <div class="acc-b"><div><div class="acc-in">
+          <p>Directos, talleres y publicaciones conjuntas en Instagram, TikTok y LinkedIn sobre cómo convertir leads en ventas, cada uno desde su parte. También eventos de networking en Barcelona, donde los dos nos movemos. Cuando tengamos un caso real y el cliente lo autorice, lo contamos juntos.</p>
+          <div class="facts"><div class="fact"><b>MARCA</b><span>Las dos</span></div><div class="fact"><b>CANALES</b><span>Todas las redes</span></div><div class="fact"><b>ESFUERZO</b><span>Variable</span></div><div class="fact"><b>EMPIEZA</b><span>Con un caso autorizado</span></div></div>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CANALES -->
+<section class="s" id="canales">
+  <div class="wrap">
+    <div class="num rv">06 · TODOS LOS CANALES</div>
+    <h2 class="rv">Cada público está en un sitio. <em>Nosotros, en todos.</em></h2>
+    <p class="lead rv">Ninguna vía depende de una sola red. Elegimos la mezcla de canales con cada cliente y la ajustamos cada semana con datos.</p>
+    <div class="rv">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-p="li"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="4" fill="none" stroke="#C9A84C" stroke-width="3"/><path d="M14 20v14M14 14v1M21 34V24c0-3 2-4 4-4s4 1 4 4v10M21 20v14" stroke="#E2C77A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>LINKEDIN</button>
+        <button class="tab" data-p="ig"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="#C9A84C" stroke-width="3"/><circle cx="24" cy="24" r="9" fill="none" stroke="#E2C77A" stroke-width="3"/><circle cx="35" cy="13" r="2" fill="#E2C77A"/></svg>INSTAGRAM</button>
+        <button class="tab" data-p="fb"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#C9A84C" stroke-width="3"/><path d="M27 15h-3c-2.5 0-4 1.6-4 4v4h-3v5h3v12h5V28h4l1-5h-5v-3c0-1 .5-1.5 1.5-1.5H28z" fill="none" stroke="#E2C77A" stroke-width="2.5" stroke-linejoin="round"/></svg>FACEBOOK</button>
+        <button class="tab" data-p="tt"><svg viewBox="0 0 48 48"><path d="M27 8v21a6 6 0 1 1-6-6" fill="none" stroke="#E2C77A" stroke-width="3" stroke-linecap="round"/><path d="M27 8c1 5 4 8 9 8.5" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round"/></svg>TIKTOK</button>
+        <button class="tab" data-p="all"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" fill="#E2C77A"/><circle cx="24" cy="24" r="16" fill="none" stroke="#C9A84C" stroke-width="3" stroke-dasharray="5 5"/></svg>TODOS A LA VEZ</button>
+      </div>
+      <div class="pane on" id="p-li"><div><div class="big">Direcciones generales, <em>marketing y B2B</em></div><p>El canal natural para llegar a dirección general, dirección de marketing o CMO y responsables de área en empresas medianas y grandes.</p></div><ul><li>Anuncios con formulario nativo, sin salir de LinkedIn</li><li>Mensajes patrocinados a cargos concretos</li><li>Segmentación por cargo, sector y tamaño de empresa</li><li>Combinado con la prospección del equipo de Closer Search</li></ul></div>
+      <div class="pane" id="p-ig"><div><div class="big">Fundadores, pymes <em>y alto ticket</em></div><p>Donde están fundadores, dueños de pymes, marcas personales y servicios de alto ticket con mucho contenido visual.</p></div><ul><li>Reels e historias que muestran el problema y la solución</li><li>Anuncios con formulario o con mensaje directo</li><li>Filtro de cualificación desde la primera interacción</li><li>Retargeting de quien ya ha visto el contenido</li></ul></div>
+      <div class="pane" id="p-fb"><div><div class="big">Sectores tradicionales <em>y negocio local</em></div><p>Útil para públicos de más edad, negocios locales y sectores tradicionales, y como base del retargeting.</p></div><ul><li>Anuncios con formulario instantáneo</li><li>Públicos parecidos a los clientes que ya han cerrado</li><li>Retargeting de visitas a la landing</li><li>Campañas por zona para negocios locales</li></ul></div>
+      <div class="pane" id="p-tt"><div><div class="big">Consumo, ocio <em>y formación</em></div><p>Para públicos jóvenes, marcas de consumo, ocio y formación, y fundadores que consumen contenido corto.</p></div><ul><li>Contenido nativo que genera demanda</li><li>Anuncios con formulario</li><li>Alimenta el retargeting en el resto de canales</li><li>Pruebas rápidas de ángulos y mensajes</li></ul></div>
+      <div class="pane" id="p-all"><div><div class="big">Ciclos largos, <em>varias personas decidiendo</em></div><p>Cuando la venta tarda meses y deciden varias personas, el mismo mensaje tiene que acompañarlas en todas las redes.</p></div><ul><li>Retargeting cruzado, quien te ve en LinkedIn te vuelve a ver en Instagram</li><li>Un solo agente de IA para leads de cualquier canal</li><li>Un solo equipo de cierre, venga el lead de donde venga</li><li>Coste por lead y por reunión medido por canal</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PRESENTACIÓN AL CLIENTE -->
+<section class="s" id="cliente">
+  <div class="wrap">
+    <div class="num rv">07 · CÓMO LO PRESENTAMOS AL CLIENTE</div>
+    <h2 class="rv">Un sistema, <em>no dos proveedores</em></h2>
+    <p class="lead rv">Si le dices a un cliente que tienes a alguien más, asiente y nunca llama. Por eso presentamos un servicio completo, con un solo mensaje. Que los anuncios terminen en reuniones y las reuniones en ventas.</p>
+    <div class="rv">
+      <div class="seg" id="seg"><button class="on" data-v="v1">VÍA 1 · INTEGRADA</button><button data-v="v2">VÍAS 2 A 8 · EN ALIANZA</button></div>
+      <div class="lockv on" id="v1">
+        <div class="lock"><div class="a">CLOSER SEARCH</div><div class="w">equipo de</div><div class="b">CAPTACIÓN Y CIERRE</div><div class="c">Fernanda Marió, responsable de captación del equipo</div></div>
+        <div class="script"><small>Closer Search presenta el servicio completo</small>«Además del equipo de cierre, nos encargamos de que te lleguen reuniones con quien decide. Fernanda, responsable de captación de nuestro equipo, lleva esa parte contigo de principio a fin.»</div>
+      </div>
+      <div class="lockv" id="v2">
+        <div class="lock"><div class="a">CLOSER SEARCH</div><div class="w">en alianza con</div><div class="b">LA MÁQUINA DE LEADS</div><div class="c">Dos marcas al mismo tamaño, primero el titular de la relación</div></div>
+        <div class="script"><small>La Máquina de Leads presenta a Closer Search</small>«Mi sistema te trae reuniones con el perfil que buscas. Para que ningún lead se enfríe y cada reunión termine en una propuesta cerrada, trabajo con Closer Search, que monta y dirige equipos de cierre.»</div>
+        <div class="script"><small>Closer Search presenta a La Máquina de Leads</small>«Tu equipo de cierre ya está funcionando. Para darle más reuniones y de mejor calidad, trabajamos con La Máquina de Leads, especialista en captación automatizada. Ellos traen la reunión y nosotros les devolvemos cada semana qué tipo de lead cierra mejor.»</div>
+      </div>
+    </div>
+    <h3 class="rv" style="margin-top:50px">Tu marca, en cada vía</h3>
+    <div class="tbl rv">
+    <table>
+      <thead><tr><th>Vía</th><th>Cómo aparece La Máquina de Leads</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Captación integrada</td><td>Tu nombre y tu cargo, responsable de captación, dentro del equipo. El cliente sabe quién lleva su captación</td></tr>
+        <tr><td>2 · Equipo de cierre para tus clientes</td><td>Tu marca al frente. Closer Search trabaja como tu especialista de cierre y tú conservas la relación</td></tr>
+        <tr><td>3 · Oferta conjunta</td><td>Las dos marcas al mismo tamaño, «en alianza con», en propuestas y diagnósticos</td></tr>
+        <tr><td>4 y 5 · Derivación y partner</td><td>Te recomendamos con tu marca en nuestras propuestas y diagnósticos</td></tr>
+        <tr><td>6 a 8 · Latinoamérica, datos y contenido</td><td>Directos, talleres y casos reales firmados por las dos marcas</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="grid g2" style="margin-top:40px">
+      <div class="card rv"><h3>Sí</h3><ul class="dodont do"><li>Hablar de sistema y de especialistas</li><li>Dejar claro quién responde de cada parte</li><li>Proyectar metas con datos reales en el análisis</li><li>Presentar al otro solo cuando hay una necesidad real</li></ul></div>
+      <div class="card rv"><h3>No</h3><ul class="dodont dont"><li>Dar cifras de reuniones o de costes antes del análisis</li><li>Prometer resultados en nombre del otro</li><li>Hablar de comisiones entre nosotros delante del cliente</li><li>Culpar al otro si algo falla, primero se miran los datos</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ALINEACIÓN -->
+<section class="s" id="alineacion">
+  <div class="wrap">
+    <div class="num rv">08 · CÓMO NOS ALINEAMOS</div>
+    <h2 class="rv">Dos equipos que trabajan <em>como uno solo</em></h2>
+    <p class="lead rv">Una alianza no se rompe por las ideas, se rompe en el día a día. Por eso proponemos un relevo del lead claro, una cadencia fija y un solo cuadro de números.</p>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card hl rv"><h3>01 · El agente califica</h3><p>Conversa con el lead, aplica los criterios del formulario y prepara una ficha con todo lo que ha contado.</p></div>
+      <div class="card hl rv"><h3>02 · El setter llama en minutos</h3><p>La guía de ventas de Closer Search bebe de esa ficha, así nadie vuelve a preguntar lo que el lead ya respondió.</p></div>
+      <div class="card hl rv"><h3>03 · Juntos hasta el cierre</h3><p>Recordatorios del agente y del setter antes de la reunión. Después, la IA y el closer siguen la propuesta hasta el sí o el no.</p></div>
+    </div>
+    <div class="acc rv" style="margin-top:50px">
+      <div class="acc-item"><button class="acc-h"><span class="n">A</span><span class="tt">Arranque conjunto<span class="ss">Una sesión por cliente antes del primer anuncio</span></span><span class="pl">+</span></button><div class="acc-b"><div><div class="acc-in"><p>Los dos equipos con el cliente. Cliente ideal, criterios de cualificación, preguntas del formulario, ficha del lead, mezcla de canales, guion de la llamada y metas por etapa, todo acordado antes de lanzar nada.</p></div></div></div></div>
+      <div class="acc-item"><button class="acc-h"><span class="n">B</span><span class="tt">Un cuadro de números<span class="ss">Los dos miramos los mismos datos</span></span><span class="pl">+</span></button><div class="acc-b"><div><div class="acc-in"><p>Un panel compartido con todo el embudo, desde la inversión y el coste por lead de cada canal hasta las reuniones, la asistencia, las propuestas y las ventas.</p></div></div></div></div>
+      <div class="acc-item"><button class="acc-h"><span class="n">C</span><span class="tt">Cadencia fija<span class="ss">Semanal por cliente, mensual entre direcciones</span></span><span class="pl">+</span></button><div class="acc-b"><div><div class="acc-in"><p>Treinta minutos a la semana por cliente compartido para revisar números y decidir ajustes, y una reunión al mes entre las dos direcciones para revisar la alianza en su conjunto.</p></div></div></div></div>
+      <div class="acc-item"><button class="acc-h"><span class="n">D</span><span class="tt">Canales de comunicación<span class="ss">Uno con el cliente y otro interno</span></span><span class="pl">+</span></button><div class="acc-b"><div><div class="acc-in"><p>Un grupo con el cliente para el trabajo diario y un canal interno entre nosotros para lo que el cliente no necesita ver. Nada de decisiones por mensajes sueltos.</p></div></div></div></div>
+      <div class="acc-item"><button class="acc-h"><span class="n">E</span><span class="tt">Escalado de incidencias<span class="ss">Primero entre nosotros, después con el cliente</span></span><span class="pl">+</span></button><div class="acc-b"><div><div class="acc-in"><p>Si algo se tuerce, se habla primero entre nosotros con los datos delante. Si entran pocos leads o de poca calidad, revisa La Máquina de Leads. Si entran buenos y no avanzan, revisa Closer Search. Al cliente llegamos ya con una solución.</p></div></div></div></div>
+      <div class="acc-item"><button class="acc-h"><span class="n">F</span><span class="tt">Aprendizaje mensual<span class="ss">El combustible de la siguiente campaña</span></span><span class="pl">+</span></button><div class="acc-b"><div><div class="acc-in"><p>Cada mes, un informe breve con las objeciones más repetidas, los perfiles que más cierran y los ángulos y canales que mejor funcionan.</p></div></div></div></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:70px">Quién hace qué en un cliente compartido</h3>
+    <div class="tbl rv">
+    <table>
+      <thead><tr><th>Tarea</th><th style="text-align:center">La Máquina de Leads</th><th style="text-align:center">Closer Search</th></tr></thead>
+      <tbody>
+        <tr><td>Investigación de mercado, ángulos y guiones</td><td class="c">Responsable</td><td class="c">Aporta datos</td></tr>
+        <tr><td>Creativos y anuncios en Instagram, Facebook, TikTok y LinkedIn</td><td class="c">Responsable</td><td class="c">—</td></tr>
+        <tr><td>Landing, formulario y criterios de filtro</td><td class="c">Responsable</td><td class="c">Valida</td></tr>
+        <tr><td>CRM, automatizaciones y agente de IA</td><td class="c">Responsable</td><td class="c">Usa y reporta</td></tr>
+        <tr><td>Primer contacto humano, agenda y confirmación</td><td class="c">Apoya con IA</td><td class="c">Responsable</td></tr>
+        <tr><td>Reunión de venta, cierre y seguimiento de propuestas</td><td class="c">Apoya con IA</td><td class="c">Responsable</td></tr>
+        <tr><td>Revisión semanal conjunta de números</td><td class="c">Ambos</td><td class="c">Ambos</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="rv" style="margin-top:70px">Cómo medimos el éxito</h3>
+    <div class="metrics" id="metrics">
+      <div class="m"><div class="bar"><i data-w="100"></i></div><div class="tt">Captación</div><p>Coste por lead y porcentaje que cumple el perfil, por canal</p><div class="who">La Máquina de Leads</div></div>
+      <div class="m"><div class="bar"><i data-w="80"></i></div><div class="tt">Contacto</div><p>Minutos hasta la primera llamada humana</p><div class="who">Closer Search</div></div>
+      <div class="m"><div class="bar"><i data-w="62"></i></div><div class="tt">Agenda</div><p>Leads cualificados con reunión</p><div class="who">Closer Search</div></div>
+      <div class="m"><div class="bar"><i data-w="44"></i></div><div class="tt">Asistencia</div><p>Reuniones que se celebran</p><div class="who">Los dos</div></div>
+      <div class="m"><div class="bar"><i data-w="28"></i></div><div class="tt">Cierre</div><p>Propuestas enviadas y ventas</p><div class="who">Closer Search y cliente</div></div>
+    </div>
+    <p class="muted rv" style="margin-top:26px;font-size:15px">El embudo es ilustrativo. Los objetivos de cada etapa se fijan en el análisis con datos reales de cada cliente.</p>
+  </div>
+</section>
+
+<!-- 08 ECONOMÍA -->
+<section class="s" id="economia">
+  <div class="wrap">
+    <div class="num rv">09 · ECONOMÍA DE LA ALIANZA</div>
+    <h2 class="rv">Cada vía con su modelo, <em>siempre por escrito</em></h2>
+    <p class="lead rv">La inversión en publicidad la paga siempre el cliente a cada plataforma. Cada vía tiene su reparto, y los porcentajes los cerramos juntos en persona.</p>
+    <div class="tbl rv">
+    <table>
+      <thead><tr><th>Vía</th><th>Quién factura al cliente</th><th>Cómo se reparte</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Captación integrada</td><td>Closer Search, todo el servicio</td><td>La Máquina de Leads factura a Closer Search su fee de gestión mensual. El equipo de cierre va a comisión sobre ventas</td><td class="c"><span class="pend">A DEFINIR</span></td></tr>
+        <tr><td>2 · Equipo de cierre para tus clientes</td><td>Cada uno lo suyo</td><td>Closer Search cobra su comisión sobre ventas y paga a La Máquina de Leads una comisión de referido</td><td class="c"><span class="pend">A DEFINIR</span></td></tr>
+        <tr><td>3 · Oferta conjunta</td><td>Cada uno lo suyo</td><td>Dos contratos independientes, con referido para quien trae al cliente</td><td class="c"><span class="pend">A DEFINIR</span></td></tr>
+        <tr><td>4 · Derivación cruzada</td><td>Cada uno lo suyo</td><td>Porcentaje de lo facturado durante un número fijo de meses</td><td class="c"><span class="pend">A DEFINIR</span></td></tr>
+        <tr><td>5 a 8 · Resto de vías</td><td>Según el caso</td><td>Reciprocidad, sin pagos salvo cliente concreto</td><td class="c">0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 class="rv" style="margin-top:50px">Cómo fluye el dinero en la vía 1</h3>
+    <div class="flow in" style="grid-template-columns:repeat(4,1fr);margin-top:24px">
+      <div class="ln"><i style="width:100%"></i></div>
+      <div class="st"><div class="dot" style="opacity:1;transform:none">1</div><div class="t">El cliente paga la publicidad</div><div class="o">Directo a cada plataforma</div></div>
+      <div class="st"><div class="dot" style="opacity:1;transform:none">2</div><div class="t">El cliente paga a Closer Search</div><div class="o cs">Un solo contrato</div></div>
+      <div class="st"><div class="dot f" style="opacity:1;transform:none">3</div><div class="t">Closer Search paga tu fee</div><div class="o">Mensual, contra factura</div></div>
+      <div class="st"><div class="dot f" style="opacity:1;transform:none">4</div><div class="t">El cierre va a comisión</div><div class="o cs">Solo si hay ventas</div></div>
+    </div>
+    <p class="muted rv" style="font-size:15px;margin-top:10px">Tu fee de gestión se respeta tal cual lo acordemos. Closer Search añade su parte por dirigir el conjunto y el equipo de cierre cobra solo sobre ventas. En las vías 2 a 4, cada uno factura lo suyo y quien trae al cliente recibe una comisión de referido.</p>
+    <div class="grid g4" style="margin-top:36px">
+      <div class="card rv"><h3>Titularidad</h3><p>Quien trae al cliente es su titular y el otro no le ofrece otros servicios sin acordarlo.</p></div>
+      <div class="card rv"><h3>Protección mutua</h3><p>No captar a los clientes del otro durante el acuerdo y un periodo posterior.</p></div>
+      <div class="card rv"><h3>Registro</h3><p>Una hoja compartida con cada derivación. Lo registrado, cuenta.</p></div>
+      <div class="card rv"><h3>Cobro</h3><p>Fees y comisiones entre nosotros, cuando paga el cliente y contra factura.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 RUTA -->
+<section class="s" id="ruta">
+  <div class="wrap">
+    <div class="num rv">10 · HOJA DE RUTA</div>
+    <h2 class="rv">Del café <em>al primer cliente compartido</em></h2>
+    <div class="road" id="road"><div class="fill"></div>
+      <div class="ph"><div class="w">Finales de diciembre</div><h4>Piloto</h4><ul><li>Análisis gratuito con la agencia de medios, tú como parte del equipo</li><li>Propuesta con metas sobre datos reales</li></ul></div>
+      <div class="ph"><div class="w">Después de Reyes</div><h4>Acuerdo</h4><ul><li>Café en Barcelona para cerrar decisiones</li><li>Acuerdo marco por escrito</li></ul></div>
+      <div class="ph"><div class="w">Meses 1 a 4</div><h4>Ejecución</h4><ul><li>Primer cliente compartido en marcha</li><li>Revisión semanal y circuito de datos</li></ul></div>
+      <div class="ph"><div class="w">Día 120</div><h4>Revisión</h4><ul><li>Qué funcionó y qué no</li><li>Qué vías escalamos</li></ul></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:80px">Lo que decidimos en el café · marca lo que vayamos cerrando</h3>
+    <ul class="check rv" id="check">
+      <li>Con qué vías arrancamos</li>
+      <li>Reparto y porcentajes de cada vía</li>
+      <li>Duración y contenido de un proyecto tipo de captación</li>
+      <li>Mezcla de canales e inversión mínima por canal</li>
+      <li>Tiempo máximo de respuesta al lead</li>
+      <li>Tipo de cliente y ticket mínimo para cada vía</li>
+      <li>Mercados y posible exclusividad por sector</li>
+      <li>Duración de la protección mutua</li>
+      <li>Qué números tiene que alcanzar el piloto para escalar</li>
+      <li>Quién prepara cada material y en qué plazo</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 CTA -->
+<section class="s cta" id="siguiente">
+  <div class="wrap narrow">
+    <div class="num rv" style="justify-content:center">11 · SIGUIENTE PASO</div>
+    <h2 class="rv" style="margin:0 auto 26px">Unamos <em>los dos mundos</em></h2>
+    <p class="rv">Revisa la web con calma. Preparamos juntos el análisis del piloto y, después de Reyes, lo dejamos por escrito en un café en Barcelona.</p>
+    <a class="btn rv" href="https://wa.me/34663347696" target="_blank" rel="noopener">HABLAMOS POR WHATSAPP</a>
+    <div class="sign rv">
+      <div class="nm">David Martínez-Bayer</div>
+      <div class="rl">CEO y Fundador de Closer Search</div>
+      <p>david@closersearch.com · +34 663 347 696 · <a href="https://www.closersearch.com" target="_blank" rel="noopener">www.closersearch.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer><p>Documento confidencial de trabajo entre Closer Search Consulting SL y La Máquina de Leads. Propuesta sujeta a acuerdo por escrito entre las partes.</p></footer>
+<div class="totop" id="totop">↑</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pg=$('#pg'),nav=$('#nav'),top=$('#totop');
+const links=$$('#menu a'),secs=links.map(a=>$(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement,y=h.scrollTop;pg.style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('solid',y>40);top.classList.toggle('show',y>700);let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach((a,i)=>a.classList.toggle('act',i===cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+links.forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),6)*0.08+'s';el.classList.add('in');
+ if(el.dataset.count!==undefined)count(el);
+ io.unobserve(el)}}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ if(e.target.id==='flow')$$('#flow .dot').forEach((d,i)=>d.style.transitionDelay=(i*0.3)+'s');
+ if(e.target.id==='metrics')$$('#metrics .bar i').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*180));
+ if(e.target.dataset.count!==undefined)count(e.target);io2.unobserve(e.target)}}),{threshold:.3});
+['#flow','#metrics','#road'].forEach(s=>io2.observe($(s)));
+$$('[data-count]').forEach(k=>io2.observe(k));
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const t=+el.dataset.count;let n=0;const st=performance.now();(function f(now){const p=Math.min(1,(now-st)/1200);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(st)}
+// accordions
+$$('.acc-h').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+// filters
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{$$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;$$('#acc .acc-item').forEach(it=>{it.style.display=(f==='all'||it.dataset.t===f)?'':'none'})}));
+// tabs
+$$('#tabs .tab').forEach(t=>t.addEventListener('click',()=>{$$('#tabs .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');$$('.pane').forEach(p=>p.classList.remove('on'));$('#p-'+t.dataset.p).classList.add('on')}));
+// segmented
+$$('#seg button').forEach(b=>b.addEventListener('click',()=>{$$('#seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.lockv').forEach(v=>v.classList.remove('on'));$('#'+b.dataset.v).classList.add('on')}));
+// presentation mode
+const btnP=$('#present'),stops=[$('#top'),...$$('section.s')];
+function curIdx(){let k=0;stops.forEach((st,j)=>{if(st.getBoundingClientRect().top<=innerHeight*.4)k=j});return k}
+function goto(k){k=Math.max(0,Math.min(stops.length-1,k));stops[k].scrollIntoView({behavior:'smooth'})}
+btnP.onclick=()=>{const on=document.body.classList.toggle('present');if(on){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});goto(curIdx())}else if(document.fullscreenElement)document.exitFullscreen()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('present')});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goto(curIdx()+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goto(curIdx()-1)}else if(e.key==='Escape'){document.body.classList.remove('present')}});
+// checklist
+$$('#check li').forEach(li=>li.addEventListener('click',()=>li.classList.toggle('done')));
+// hero canvas: gold network
+const c=$('#gl'),x=c.getContext('2d');let W,H,P=[];
+function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;const n=Math.round(Math.min(70,W*H/26000/devicePixelRatio));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*devicePixelRatio,vy:(Math.random()-.5)*.35*devicePixelRatio}))}
+rs();addEventListener('resize',rs);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){x.clearRect(0,0,W,H);const L=140*devicePixelRatio;for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.hypot(dx,dy);if(d<L){x.strokeStyle='rgba(201,168,76,'+(0.22*(1-d/L))+')';x.lineWidth=devicePixelRatio*.8;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+x.fillStyle='rgba(226,199,122,.7)';x.beginPath();x.arc(P[i].x,P[i].y,1.6*devicePixelRatio,0,7);x.fill()}
+if(!reduce&&window.scrollY<innerHeight)requestAnimationFrame(draw);else setTimeout(()=>requestAnimationFrame(draw),400)}
+draw();
+})();
+</script>
+</body>
+</html>
